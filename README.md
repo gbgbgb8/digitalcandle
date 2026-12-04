@@ -1,8 +1,26 @@
 # digitalcandle
 
+<p align="center">
+  <img src="assets/christmas-candle.gif" alt="Christmas candle animated preview on Cosmic Unicorn 32x32 LED matrix" width="256" />
+</p>
+
 A Cosmic Unicorn port of [Digital Candle](https://github.com/bateske/DigitalCandle) (Kevin Bates / Arduboy). The stock flame firmware and the CANDLE-1 weights are not published yet. Until they are, this repo runs a procedural stand-in on the 32×32 panel and keeps a place to drop the real model in.
 
 The plan, including what to extract from upstream, is in [plan.md](plan.md).
+
+## Previews
+
+**Christmas mode** — calm burning, leaning in a breeze, snuffed out with glowing ember + rising smoke wisp, and relighting with a flare:
+
+![Christmas mode states](assets/christmas.png)
+
+**Christmas snowdrift mode** — silky 2×2 sub-pixel snowfall builds into candlelit drifts over the holly, then melts back down under the candle's warmth:
+
+![Christmas snowdrift cycle](assets/christmas-drift.png)
+
+**Classic flame modes** (Button **B**) — smooth 32×32 with blue lower mantle, 9×16 bilinear smooth, and 9×16 pixel-block CANDLE-1 layout:
+
+![Classic flame modes](assets/modes.png)
 
 ## What runs today
 
