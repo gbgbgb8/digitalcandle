@@ -21,7 +21,9 @@ Default brightness is 0.45. On a Pico W at 200 MHz, Classic RGB888 renders in ~8
 
 ## Flash
 
-The board needs the official Cosmic Unicorn MicroPython UF2. Then, from this directory, with the board plugged in:
+**Using an AI coding agent (easiest):** Plug your Cosmic Unicorn into a USB port, open this repo in your AI editor/CLI, and ask your agent to put this project on the board — [AGENTS.md](AGENTS.md) walks it through installing `mpremote`, detecting the board, backing up existing files, flashing, and verifying boot.
+
+**Manual flash:** The board needs the official Cosmic Unicorn MicroPython UF2. Then, from this directory, with the board plugged in:
 
 ```sh
 tools/flash.sh
