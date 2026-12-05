@@ -52,9 +52,9 @@ Run the included flash script from the repository root:
 tools/flash.sh "$PORT"
 ```
 (Or on Windows / if `sh` is unavailable, copy each file with `mpremote connect "$PORT" cp src/procedural/<file> :<file>` for:
-`palette.py`, `dynamics.py`, `lighting.py`, `mapping.py`, `flame.py`, `christmas.py`, `sound.py`, `main.py`, then run `mpremote connect "$PORT" reset`.)
+`palette.py`, `dynamics.py`, `lighting.py`, `mapping.py`, `flame.py`, `christmas.py`, `santa.py`, `sound.py`, `main.py`, then run `mpremote connect "$PORT" reset`.)
 
-`tools/flash.sh` copies all 8 modules to the root of the Pico's filesystem and resets the board. `main.py` runs automatically on boot.
+`tools/flash.sh` copies all 9 modules to the root of the Pico's filesystem and resets the board. `main.py` runs automatically on boot.
 
 ### 6. Verify it booted cleanly
 Wait ~2 seconds after reset, or run a quick import/render sanity check if needed. Tell the user that the candle should now be glowing in **Christmas snowdrift** mode (warm flickering candle with snowfall that piles up and melts back down) and share the button controls below.
@@ -67,10 +67,10 @@ Wait ~2 seconds after reset, or run a quick import/render sanity check if needed
 | --- | --- |
 | **Brightness + / −** | Adjust LED matrix brightness |
 | **Volume + / −** | Adjust onboard speaker volume |
-| **A** | Tap/hold to blow on the flame; hold past ~0.85 s to snuff it out (glowing ember + rising smoke); press again to relight |
+| **A** | Candle: tap/hold to blow, hold past ~0.85 s to snuff out (ember + smoke), tap to relight. Santa: hold for turbo flight + extra stardust. |
 | **B** | Switch to Classic mode and cycle: smooth 32×32 → 9×16 bilinear smooth → 9×16 blocks |
-| **C** | Cycle themes: **Christmas snowdrift** → **Christmas** (light snow) → **Classic** |
-| **D** | Toggle gentle Christmas candle soundscape (**off by default** on boot) |
+| **C** | Cycle themes: **Christmas snowdrift** → **Christmas** → **Santa Deluxe** → **Santa Original** → **Classic** |
+| **D** | Toggle gentle soundscape (**off by default** on boot; candle crackle/chimes or Santa sleigh bells) |
 
 ---
 
@@ -82,7 +82,8 @@ All on-device code lives in `src/procedural/`:
 - `lighting.py` — `@micropython.viper` 24-bit radiant candlelight halo, twilight gradient, and `LIGHT_MAP` (`bytearray(1024)`) for O(1) scene lighting lookups.
 - `flame.py` — Fixed-point `@micropython.viper` 24-bit teardrop flame renderer, translucent blue lower mantle, glowing ember, and curling alpha-blended smoke.
 - `christmas.py` — Subsurface-lit red wax candle, cream drips, brass saucer, holly & berries, 2×2 bilinear sub-pixel falling snow, and accumulating/melting candlelit snowdrifts.
-- `sound.py` — 4-channel Pimoroni hardware synth (`Channel.NOISE`, `SINE`, `TRIANGLE`) for wick crackle, winter breeze/blow, snuff/relight cues, and sparse winter celesta chimes.
+- `santa.py` — Zero-RAM RLE-streamed Cosmic Santa views (`santa-classic` original + `santa-deluxe` with `@micropython.viper` twilight sky, Rudolph ruby nose halo, crescent moon, stars, stardust trail, silky snow, and parallax hills).
+- `sound.py` — 4-channel Pimoroni hardware synth (`Channel.NOISE`, `SINE`, `TRIANGLE`) for wick crackle, winter breeze/blow, snuff/relight cues, winter celesta chimes, and Santa sleigh bells.
 - `mapping.py` — 9×16 CANDLE-1 display mapping (`sample_blocks_rgb`, `paint_blocks_rgb`, `@micropython.viper` `paint_smooth_rgb`).
 - `palette.py` — 1900 K blackbody amber LUT helpers.
 

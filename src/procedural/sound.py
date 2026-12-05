@@ -258,3 +258,30 @@ class Soundscape:
         self.prev_lit = lit
         self.prev_event = ev
         self.prev_melting = melting
+
+    def step_santa(self, santa_scene, dt=dynamics.DT, boost=False):
+        """Gentle sleigh bells & airy winter flight breeze for Santa views."""
+        if not self.enabled or self.ch_crackle is None:
+            return
+
+        # Soft airy flight breeze on ch_wind.
+        wind_lvl = 0.55 if boost else 0.24
+        self.ch_wind.frequency(int(190 + wind_lvl * 280))
+        self.ch_wind.volume(0.06 + wind_lvl * 0.22)
+        if not self.wind_active:
+            self.ch_wind.trigger_attack()
+            self.wind_active = True
+
+        # Delicate sleigh-bell jingle on reindeer prancing stride!
+        if santa_scene.stride_edge:
+            # High crisp bell shake + soft sparkle chime when on screen.
+            on_screen = (-118.0 <= santa_scene.x <= 30.0)
+            if on_screen:
+                self._play_crackle(
+                    self.rng.uniform(2200.0, 3400.0),
+                    0.024 if boost else 0.032,
+                    0.15 if boost else 0.10,
+                )
+                if (self.rng.u32() & 1) == 0:
+                    bell_notes = (1047, 1175, 1319, 1568)
+                    self._play_chime(bell_notes[self.rng.u32() & 3], 0.14 if boost else 0.10)

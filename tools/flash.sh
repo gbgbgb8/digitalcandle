@@ -16,7 +16,7 @@ if [ -z "$PORT" ]; then
 fi
 
 echo "flashing $PORT"
-for f in palette.py dynamics.py lighting.py mapping.py flame.py christmas.py sound.py main.py; do
+for f in palette.py dynamics.py lighting.py mapping.py flame.py christmas.py santa.py sound.py main.py; do
   mpremote connect "$PORT" cp "src/procedural/$f" ":$f"
 done
 mpremote connect "$PORT" reset

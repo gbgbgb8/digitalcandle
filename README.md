@@ -18,6 +18,22 @@ The plan, including what to extract from upstream, is in [plan.md](plan.md).
 
 ![Christmas snowdrift cycle](assets/christmas-drift.png)
 
+**Santa Deluxe** — midnight twilight sky, ivory crescent moon, twinkling stars, Rudolph's glowing ruby nose halo, gilded gold sleigh runners, magic stardust trail, silky falling snow, and parallax moonlit hills:
+
+<p align="center">
+  <img src="assets/santa-deluxe.gif" alt="Santa Deluxe animated preview" width="256" />
+</p>
+
+![Santa Deluxe keyframes](assets/santa-deluxe.png)
+
+**Santa Original** — faithful pixel-for-pixel Cosmic Santa parade (with the double-update flicker fixed):
+
+<p align="center">
+  <img src="assets/santa-classic.gif" alt="Santa Original animated preview" width="256" />
+</p>
+
+![Santa Original keyframes](assets/santa-classic.png)
+
 **Classic flame modes** (Button **B**) — smooth 32×32 with blue lower mantle, 9×16 bilinear smooth, and 9×16 pixel-block CANDLE-1 layout:
 
 ![Classic flame modes](assets/modes.png)
@@ -30,12 +46,12 @@ The plan, including what to extract from upstream, is in [plan.md](plan.md).
 | --- | --- |
 | Brightness + / − | Panel brightness |
 | Volume + / − | Speaker volume |
-| A | Tap or hold to blow. Hold past ~0.85 s to snuff out (glowing ember + rising smoke wisp); press again to relight with a flare. |
+| A | **Candle**: tap or hold to blow; hold past ~0.85 s to snuff out (glowing ember + rising smoke wisp); press again to relight with a flare. **Santa**: hold for turbo flight + extra stardust. |
 | B | Cycle classic flame modes: smooth 32×32 → 9×16 bilinear smooth → 9×16 blocks. |
-| C | Cycle themes: **Christmas snowdrift** (2×2 bilinear snowfall accumulates into candlelit drifts over holly and melts back down under the candle's warmth) → **Christmas** (light snowfall) → **Classic**. |
-| D | Toggle gentle Christmas candle soundscape (off by default): soft wick crackle, winter breeze/blow, snuff/relight cues, and sparse winter celesta chimes on the onboard speaker. |
+| C | Cycle themes: **Christmas snowdrift** → **Christmas** (light snowfall) → **Santa Deluxe** → **Santa Original** → **Classic**. |
+| D | Toggle gentle soundscape (off by default): wick crackle, winter breeze, snuff/relight cues, and winter celesta chimes in candle modes; sleigh bells + flight breeze in Santa modes. |
 
-Default brightness is 0.45. On a Pico W at 200 MHz, Classic RGB888 renders in ~8 ms/frame (locked 60 fps) and the full candlelit Christmas snowdrift scene runs at ~30 fps.
+Default brightness is 0.45. On a Pico W at 200 MHz, Classic RGB888 locks at 60 fps (~8.5 ms/frame), Christmas snowdrift runs at ~33 fps, Santa Deluxe at ~25 fps, and Santa Original at ~37 fps.
 
 ## Flash
 
@@ -47,7 +63,7 @@ Default brightness is 0.45. On a Pico W at 200 MHz, Classic RGB888 renders in ~8
 tools/flash.sh
 ```
 
-That copies `palette.py`, `dynamics.py`, `lighting.py`, `mapping.py`, `flame.py`, `christmas.py`, `sound.py`, and `main.py` to the board root and resets it. `main.py` starts the candle on boot.
+That copies `palette.py`, `dynamics.py`, `lighting.py`, `mapping.py`, `flame.py`, `christmas.py`, `santa.py`, `sound.py`, and `main.py` to the board root and resets it. `main.py` starts the candle on boot.
 
 To preview the same integer renderer on a computer (no board required):
 

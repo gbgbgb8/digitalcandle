@@ -6,11 +6,12 @@ On boot the board runs this file.
 Buttons
     Brightness +/-   panel brightness
     Volume +/-       speaker volume
-    A                tap/hold to blow; hold past ~0.85 s to snuff out with
-                     ember + rising smoke; press again to relight.
+    A                candle: tap/hold to blow, hold >0.85 s to snuff, tap to relight.
+                     santa: hold for turbo flight + extra stardust.
     B                cycle classic flame modes: smooth -> 9x16 smooth -> 9x16 blocks.
-    C                cycle themes: Christmas snowdrift -> Christmas -> Classic.
-    D                toggle gentle Christmas candle soundscape (off by default).
+    C                cycle themes: Christmas snowdrift -> Christmas -> Santa Deluxe ->
+                     Santa Original -> Classic.
+    D                toggle gentle soundscape (off by default).
 """
 
 import gc
@@ -24,6 +25,7 @@ from picographics import PicoGraphics, DISPLAY_COSMIC_UNICORN, PEN_RGB888
 import christmas
 import dynamics
 import flame
+import santa
 import sound
 
 # 200 MHz matches the Pimoroni examples. Set it before the display PIO starts
@@ -37,7 +39,9 @@ MODE_NAMES = ("smooth", "9x16-smooth", "9x16-blocks")
 THEME_CLASSIC = 0
 THEME_XMAS = 1
 THEME_XMAS_DRIFT = 2
-THEME_NAMES = ("classic", "christmas", "christmas-drift")
+THEME_SANTA_DELUXE = 3
+THEME_SANTA_CLASSIC = 4
+THEME_NAMES = ("classic", "christmas", "christmas-drift", "santa-deluxe", "santa-classic")
 
 
 def run():
@@ -51,6 +55,7 @@ def run():
     renderer = flame.Renderer()
     params = flame.Params()
     xmas_scene = christmas.Scene(seed)
+    santa_scene = santa.Scene(seed)
     audio = sound.Soundscape(cu, event_seed)
     fb = memoryview(graphics)
 
@@ -72,37 +77,47 @@ def run():
 
     while True:
         now = time.ticks_ms()
-        blowing = cu.is_pressed(CosmicUnicorn.SWITCH_A)
-        state.step(blowing)
-        flame.interpret(state, params)
+        btn_a = cu.is_pressed(CosmicUnicorn.SWITCH_A)
 
-        if theme != THEME_CLASSIC:
-            accum = (theme == THEME_XMAS_DRIFT)
-            xmas_scene.step(state, accumulate=accum)
-            frame = renderer.render(
-                params,
-                flame.MODE_SMOOTH,
-                base_y=christmas.BASE_Y,
-                h_scale=christmas.H_SCALE,
-                w_scale=christmas.W_SCALE,
-                night_sky=True,
-            )
-            xmas_scene.draw(
-                frame, params,
-                renderer.light_x, renderer.light_y, renderer.light_power,
-                accumulate=accum,
-            )
+        if theme == THEME_SANTA_DELUXE or theme == THEME_SANTA_CLASSIC:
+            deluxe = (theme == THEME_SANTA_DELUXE)
+            santa_scene.step(boost=btn_a, deluxe=deluxe)
+            frame = renderer.rgb
+            santa_scene.draw(frame, deluxe=deluxe)
+            fb[:] = frame
+            cu.update(graphics)
+            audio.step_santa(santa_scene, boost=btn_a)
         else:
-            frame = renderer.render(params, mode, night_sky=False)
+            state.step(btn_a)
+            flame.interpret(state, params)
 
-        fb[:] = frame
-        cu.update(graphics)
+            if theme != THEME_CLASSIC:
+                accum = (theme == THEME_XMAS_DRIFT)
+                xmas_scene.step(state, accumulate=accum)
+                frame = renderer.render(
+                    params,
+                    flame.MODE_SMOOTH,
+                    base_y=christmas.BASE_Y,
+                    h_scale=christmas.H_SCALE,
+                    w_scale=christmas.W_SCALE,
+                    night_sky=True,
+                )
+                xmas_scene.draw(
+                    frame, params,
+                    renderer.light_x, renderer.light_y, renderer.light_power,
+                    accumulate=accum,
+                )
+            else:
+                frame = renderer.render(params, mode, night_sky=False)
 
-        audio.step(
-            state,
-            is_xmas=(theme != THEME_CLASSIC),
-            melting=(theme == THEME_XMAS_DRIFT and xmas_scene.melting),
-        )
+            fb[:] = frame
+            cu.update(graphics)
+
+            audio.step(
+                state,
+                is_xmas=(theme != THEME_CLASSIC),
+                melting=(theme == THEME_XMAS_DRIFT and xmas_scene.melting),
+            )
 
         if cu.is_pressed(CosmicUnicorn.SWITCH_BRIGHTNESS_UP):
             cu.adjust_brightness(0.01)
@@ -126,6 +141,12 @@ def run():
             if theme == THEME_XMAS_DRIFT:
                 theme = THEME_XMAS
             elif theme == THEME_XMAS:
+                theme = THEME_SANTA_DELUXE
+                santa_scene.reset()
+            elif theme == THEME_SANTA_DELUXE:
+                theme = THEME_SANTA_CLASSIC
+                santa_scene.reset()
+            elif theme == THEME_SANTA_CLASSIC:
                 theme = THEME_CLASSIC
             else:
                 theme = THEME_XMAS_DRIFT
