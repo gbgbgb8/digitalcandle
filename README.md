@@ -26,7 +26,7 @@ The plan, including what to extract from upstream, is in [plan.md](plan.md).
 
 ![Santa Deluxe keyframes](assets/santa-deluxe.png)
 
-**Santa Original** — faithful pixel-for-pixel Cosmic Santa parade (with the double-update flicker fixed):
+**Santa Original** — faithful pixel-for-pixel [Cosmic Santa](https://forums.pimoroni.com/t/cosmic-santa/23552) parade by **GeoffW** (with the double-update flicker fixed):
 
 <p align="center">
   <img src="assets/santa-classic.gif" alt="Santa Original animated preview" width="256" />
@@ -90,3 +90,5 @@ notes/             Intake notes and preview frames
 ## Attribution
 
 Digital Candle's software is MIT, Kevin Bates / Arduboy. This port's own code is MIT (see LICENSE). Schematic material upstream is CC BY-SA 4.0 and is not used here. Do not strip the upstream notice when the firmware sources are added.
+
+The Cosmic Santa sleigh and reindeer pixel art is based on [Cosmic Santa](https://forums.pimoroni.com/t/cosmic-santa/23552) by **GeoffW** on the Pimoroni Forums.

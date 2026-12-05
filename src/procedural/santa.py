@@ -1,8 +1,10 @@
 """Cosmic Santa views for Cosmic Unicorn (Original + Deluxe 24-bit styled).
 
-Encodes the exact 124x31 sleigh + 3 reindeer parade from cosmicsanta.txt
-(both prancing leg poses) in 1,442 bytes of RLE flash data, unpacked lazily
-when either Santa view is active:
+Based on Cosmic Santa by GeoffW on the Pimoroni Forums:
+https://forums.pimoroni.com/t/cosmic-santa/23552
+
+Encodes the exact 124x31 sleigh + 3 reindeer parade (both prancing leg poses)
+in 1,442 bytes of RLE flash data, streamed directly with zero extra RAM:
   - santa-classic: faithful original pixel art & palette (blink bug fixed)
   - santa-deluxe:  midnight twilight sky, crescent moon, twinkling stars,
                    Rudolph's pulsing ruby nose glow, warm sleigh lantern halo,
